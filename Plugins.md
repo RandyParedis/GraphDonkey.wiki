@@ -212,7 +212,7 @@ more flexibility to the overall system.
 This property is not required and therefore it can be ignored if you have no
 desire for a custom rendering engine.
 
-Let's take a quick look at an example, extracted from the `graphviz` plugin.
+Let's take a quick look at an example, adapted from the `graphviz` plugin.
 ```
 ENGINES = {
     "Graphviz": {
@@ -222,6 +222,7 @@ ENGINES = {
             "class": GraphvizSettings
         },
         "AST": AST,
+        "filetypes": {"My file type": ["my", "mine", "notyours"]},
         "export": {
             "extensions": ['fig', 'jpeg', 'pdf', 'tk', 'eps', 'cmapx_np', 'jpe', 'ps', 'ismap', 'x11', 'dot_json', 'gd',
                            'plain', 'vmlz', 'xlib', 'pic', 'plain-ext', 'pov', 'vml', 'json0', 'cmapx', 'jpg', 'svg',
@@ -269,6 +270,13 @@ Nevertheless, the `export` key is a dictionary that contains the following items
   instead fail silently. If it returns empty (binary) data, it will be assumed
   that `None` was returned. Otherwise, the core will successfully write away your
   file.
+* `filetypes`: Of course, not all filetypes will be recognized by the system.
+Should you decide to export to a filetype that the system does not recognize, it
+will state that the type name is the extension in capitals. With this key, you
+can alter this behaviour via specifically assigning which extensions belong to
+which file type. They can therefore be grouped together **and** be overwritten this
+way. The value is a dictionary with as keys the new names assigned to the extensions.
+Each of these keys is assigned to a list of extensions.
 
 #### Preferences / Configuration
 You may access the values from the _Preferences_ window for your own purpose. It is,
