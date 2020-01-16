@@ -8,7 +8,7 @@ Take a deep breath and allow `GraphDonkey` to do the donkey work for you!
 
 ### Frequently Asked Questions
 * _How do I install `GraphDonkey`?_<br/>
-It depends on what you want to do, but [this page](Installation.md) will help you
+It depends on what you want to do, but [this page](./Installation) will help you
 achieve your goals!
 * _Do I need `Python`/`Qt` to run `GraphDonkey`?_<br/>
 No. Not if you're using `Linux` (or possibly `Mac`). It will become available for
