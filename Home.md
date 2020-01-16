@@ -33,4 +33,4 @@ the community. Take a look at [this page](./Future) to see what I've planned for
 the future.
 
 [issues]: https://github.com/RandyParedis/GraphDonkey/issues
-[plugin]: Plugins.md
+[plugin]: ./Plugins
