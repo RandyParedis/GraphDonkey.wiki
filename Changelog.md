@@ -1,6 +1,6 @@
 ##### _Jack-in-a-Box_ Release
 * [0.2.0] Some filetypes other than graphviz are possible now
-  * [Pseudocode / Flowcharts](Flowcharts.md)
+  * [Pseudocode / Flowcharts](./Flowcharts)
 * [0.1.3] Added automatic pairing of brackets
 * [0.1.3] Added controls to view area (and AST-display)
   * Zoom in/out/reset

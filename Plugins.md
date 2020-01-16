@@ -26,7 +26,7 @@ of file references and a _set_ of engines.
 To demonstrate how plugins are used and how all information that's mentioned below
 will be combined together, take a look at this schematic representation:
 
-![](workflow.svg)
+![workflow](workflow.svg)
 
 All that a creator of a plugin must do is define the `convert` methods in the nodes
 in the above schema. How you go about doing this will be described below. The text
@@ -87,7 +87,7 @@ Author:     Randy Paredis
 
 #### Imports
 Often, one may require additional information for a plugin to work. Maybe, a [set of
-predefined constants](Contants.md) might help in developing your plugin.
+predefined constants](./Contants) might help in developing your plugin.
 
 All import statements used in your plugin must assume the project root is the
 root of the repo. For instance:
@@ -113,14 +113,14 @@ A DSL description consists of the following keys:
 DSL use the same extensions, the first loaded DSL will be selected upon opening
 a file of that type. Technically, this field is optional, but it's encouraged to
 use it anyways.
-* `grammar`: Optionally provide a [lark](https://github.com/lark-parser/lark)
-grammar file to use for syntax analysis of the file and building of an AST. The
-base path for this file is the plugin's root directory.
-* `parser`: The [lark](https://github.com/lark-parser/lark) parser to use
-(as a string), can be one of `early`, `lalr` or `cyk`. Defaults to `early`.
+* `grammar`: Optionally provide a [lark][lark] grammar file to use for syntax
+analysis of the file and building of an AST. The base path for this file is the
+plugin's root directory.
+* `parser`: The [lark][lark] parser to use (as a string), can be one of `early`,
+`lalr` or `cyk`. Defaults to `early`.
 * `semantics`: A classname that can be used to do semantic analysis of a parse
 tree. This class must ideally inherit from `main.editor.Parser.CheckVisitor`. We
-refer to [this class' documentation](../main/editor/Parser.py) and the bundled
+refer to [this class' documentation][4] and the bundled
 `vendor.plugins.graphviz.CheckDot` class for more information.
 * `highlighting`: A list of highlighting rules, ordened to their importance (i.e.
 rule 1 will be applied first, next rule 2, afterwards rule 3...). Such a rule is
@@ -313,3 +313,5 @@ For more info, take a look at the `Settings` class in the bundled
 
 [1]: https://github.com/RandyParedis/GraphDonkey/issues
 [2]: https://doc.qt.io/qt-5/qimage.html#reading-and-writing-image-files
+[3]: https://github.com/lark-parser/lark
+[4]: https://github.com/RandyParedis/GraphDonkey/blob/master/main/extra/Parser.py

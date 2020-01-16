@@ -18,7 +18,7 @@ distribution, please let me know._
 #### Using the repository
 If you cannot use the executable (for one reason or another), or if you prefer
 having more flexibility over the code, or if you want to contribute (see
-[this page](CONTRIBUTING.md)), you can always clone this repository. From there,
+[this page][ctrb]), you can always clone this repository. From there,
 all you have to do is install the requirements (see below) and run `__main__.py`
 with python 3 (this may be done in a virtual environment).
 
@@ -35,3 +35,5 @@ _See also `requirements.txt`._
 * `graphviz`
 * `lark-parser`
 * `pytest` (for testing purposes only)
+
+[ctrb]: https://github.com/RandyParedis/GraphDonkey/blob/master/CONTRIBUTING.md

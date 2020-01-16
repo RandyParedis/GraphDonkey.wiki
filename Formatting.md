@@ -1,11 +1,10 @@
 # Formatting and File/Folder Structure
-This page is mainly for [contributers](../CONTRIBUTING.md) to this repository and
+This page is mainly for [contributers][ctrb] to this repository and
 describes a set of rules that all files must follow. This ensures readability,
 visibility and clarity of changes and/or features while at the same time providing
 a clean and uniform overview of the whole project.
 
-If you find inconsitencies against these rules, don't hesitate to 
-[fix it](../CONTRIBUTING.md) or 
+If you find inconsitencies against these rules, don't hesitate to [fix it][ctrb] or 
 [let us know](https://github.com/RandyParedis/GraphDonkey/issues)!
 
 ### Indentation and File Endings
@@ -18,8 +17,7 @@ Each file must end with an empty line.
 #### Directory Tree
 There are 4 main directories:
 * `docs`: The root for all documentation and wiki, except for the obvious
-[README.md](../README.md), [CODE_OF_CONDUCT.md](../CODE_OF_CONDUCT.md) and
-[CONTRIBUTING.md](../CONTRIBUTING.md)
+[README.md][rm], [CODE_OF_CONDUCT.md][coc] and [CONTRIBUTING.md][ctrb]
 * `main`: Contains the main application and code.
 * `tests`: While `GraphDonkey` is not tested enough, the very few tests that
 exist must be located here.
@@ -67,12 +65,17 @@ number (two values, Januari is `01`), `DD` represents a day in two digits and
 `YYYY` represents the usual 4-digit year.
 
 Exceptions can be made for empty python files, as long as there is a short
-description as to why it's empty (see [\_\_init__.py](../__init__.py) for an
+description as to why it's empty (see [\_\_init__.py][init] for an
 example).
 
 #### Imports
 Imports may take any number of forms. The only import that is required to be
-formatted validly is the import of the [constant values](Contants.md).
+formatted validly is the import of the [constant values](./Contants).
 ```
 from main.extra import Constants
 ```
+
+[init]: https://github.com/RandyParedis/GraphDonkey/blob/master/__init__.py
+[rm]: https://github.com/RandyParedis/GraphDonkey/blob/master/README.md
+[ctrb]: https://github.com/RandyParedis/GraphDonkey/blob/master/CONTRIBUTING.md
+[coc]: https://github.com/RandyParedis/GraphDonkey/blob/master/CODE_OF_CONDUCT.md

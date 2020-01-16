@@ -22,14 +22,14 @@ that turns text into (binary) image data can be used instead. Take a look throug
 [the user base][issues] to see if the plugin you desire is offered somewhere, or
 [read up on how to create your own plugins][plugin].
 * _I came across a bug. What do I do?_<br/>
-Take a look at [this page](Bugs.md), or leave it with the [community][issues].
+Take a look at [this page](./Bugs), or leave it with the [community][issues].
 * _I have a custom language. Can I use it in `GraphDonkey`?_<br/>
 Yes. Absolutely! If it's really custom, you might need to 
 [create your own plugin][plugin], otherwise, I suggest you'd look
 [right here][issues] to see if your plugin exists already.
 * _Do you have plans for the future?_<br/>
 Loads. `GraphDonkey` will keep on evolving as long as there is interest by me or
-the community. Take a look at [this page](Future.md) to see what I've planned for
+the community. Take a look at [this page](./Future) to see what I've planned for
 the future.
 
 [issues]: https://github.com/RandyParedis/GraphDonkey/issues
