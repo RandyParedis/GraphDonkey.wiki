@@ -121,8 +121,8 @@ plugin's root directory.
 * `semantics`: A classname that can be used to do semantic analysis of a parse
 tree. This class must ideally inherit from `main.editor.Parser.CheckVisitor`. We
 refer to [this class' documentation][4], the bundled
-`vendor.plugins.graphviz.CheckDot` class and the [Lark documentation concerning
-Transformers][5] for more information.
+`vendor.plugins.graphviz.CheckDot` class and section "_Autocompletion_" on this
+page for more information.
 * `highlighting`: A list of highlighting rules, ordened to their importance (i.e.
 rule 1 will be applied first, next rule 2, afterwards rule 3...). Such a rule is
 identified with another dictionary containing the following keys.
@@ -311,9 +311,31 @@ Remember to add default values in the `rectify` method!
 For more info, take a look at the `Settings` class in the bundled
 `vendor.plugins.graphviz.Settings` module.
 
+#### Autocompletion
+Most texteditors these days give the user more flexibility by implementing some
+sort of autocompletion. The most common autocompleter is called intellisense.
+
+Because `GraphDonkey` allows for full customizability of languages and renderers,
+the choice was made to allow each plugin to fully customize their own set of
+completion functions (possibly context-dependent). This can be achieved by a
+flexible customization of the class assigned to the `semantics` key in the `TYPES`
+variable (see above).
+
+If you inherit from the `main.editor.Parser.CheckVisitor` class, you may notice
+you have a few functions and members available. One of these is the `completer`
+member. This field is an instance of the
+`main.editor.Intellisense.CompletionStorage` class and provides a clean and
+straightforward way of adding (`add` method), obtaining (`get` method) and clearing
+(`clear` method) the list of words and definitions that need to be autocompleted.
+
+As you can see in the `vendor.plugins.Graphviz.CheckDot.CheckDotVisitor` class,
+you may use these methods to define a set of context-specific autocompletion
+attributes.
+
+By default, the displayed list will be sorted alphabetically.
+
 
 [1]: https://github.com/RandyParedis/GraphDonkey/issues
 [2]: https://doc.qt.io/qt-5/qimage.html#reading-and-writing-image-files
 [3]: https://github.com/lark-parser/lark
 [4]: https://github.com/RandyParedis/GraphDonkey/blob/master/main/extra/Parser.py
-[5]: https://lark-parser.readthedocs.io/en/latest/visitors/#transformers
