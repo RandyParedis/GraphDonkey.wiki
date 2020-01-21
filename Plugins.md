@@ -120,8 +120,9 @@ plugin's root directory.
 `lalr` or `cyk`. Defaults to `early`.
 * `semantics`: A classname that can be used to do semantic analysis of a parse
 tree. This class must ideally inherit from `main.editor.Parser.CheckVisitor`. We
-refer to [this class' documentation][4] and the bundled
-`vendor.plugins.graphviz.CheckDot` class for more information.
+refer to [this class' documentation][4], the bundled
+`vendor.plugins.graphviz.CheckDot` class and the [Lark documentation concerning
+Transformers][5] for more information.
 * `highlighting`: A list of highlighting rules, ordened to their importance (i.e.
 rule 1 will be applied first, next rule 2, afterwards rule 3...). Such a rule is
 identified with another dictionary containing the following keys.
@@ -315,3 +316,4 @@ For more info, take a look at the `Settings` class in the bundled
 [2]: https://doc.qt.io/qt-5/qimage.html#reading-and-writing-image-files
 [3]: https://github.com/lark-parser/lark
 [4]: https://github.com/RandyParedis/GraphDonkey/blob/master/main/extra/Parser.py
+[5]: https://lark-parser.readthedocs.io/en/latest/visitors/#transformers
