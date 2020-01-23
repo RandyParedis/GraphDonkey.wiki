@@ -1,5 +1,8 @@
 ##### _Jack-in-a-Box_ Release
-* [0.2.0] Some filetypes other than graphviz are possible now
+* [0.2.0] Added extensive (and customizable) plugin system that allows for full
+flexibility of file types, rendering engines, autocompletion options and
+preferences.
+* [0.2.0] Some filetypes other than Graphviz are possible from now on
   * [Pseudocode / Flowcharts](./Flowcharts)
 * [0.1.3] Added automatic pairing of brackets
 * [0.1.3] Added controls to view area (and AST-display)

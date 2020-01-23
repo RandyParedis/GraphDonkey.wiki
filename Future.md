@@ -1,19 +1,33 @@
 Below, I've listed all features I'd like to see in future versions.
 [Feel free to suggest new ideas and features!](
 https://github.com/RandyParedis/GraphDonkey/issues)
-* [0.2.0] Allow other file types/extensions to be edited and converted to
-graphviz
-  * xdot
-  * plain/plain-ext
-  * pic
-  * _Python?_
-  * [_mermaid?_](https://mermaid-js.github.io/mermaid)
-  * _PlantUML?_
 * [0.2.0] Add full-on plugin system
-* [0.2.1] Add graphviz html syntax highlighting + parsing
-* [0.3.0] Context Specific Checking
-  * Attribute Checking (currently discontinued)
-  * Autocomplete analyzes context
+    * Extend flowchart language to allow for function calls
+    * Allow custom snippets for specific engines
+* [0.2.0] Automatic install of updates
+* [0.2.0] Allow for uninstall :(
+* [0.2.0] Allow for clearing of preferences from system
+* [0.2.1] Add more plugins by default (to allow numerous possibilities for new)
+users. Possible expansions include:
+    - Extend dot/graphviz itself
+        - _attribute checking?_
+        - _xdot?_
+        - html syntax highlighting + parsing
+    - lark (to give language designers a quick start)
+    - Regex to FSA
+    - JSON to Tree
+    - pic
+    - plain/plain-ext
+    - Mermaid Engine
+    - PlantUML Engine
+    - math functions/plots (similar to geogebra) (animation via gifs?)
+* [0.3.0] Extend with more complex ways of rendering
+    - Text/HTML Engine
+        - HTML
+        - Markdown
+    - OGDF Engine
+    - 3D Engine?
+* [0.3.1] Allow for animation in rendering of 3D/OGDF
 * [1.0.0] Interactive view of DOT files
   * Similar to XDot
   * Onclick of node: edit features
@@ -28,6 +42,7 @@ graphviz
   * Defaultly via 'open'?
   * Toggling of modes
   * How? Run python script and use all captured output as input for graphviz.
-* [1.3.0] Multiple Languages
-* [1.3.0] Automatic install of updates via app
+  * Can be done with a custom engine!
+* [1.3.0] Multiple Languages (i18n)
 * [1.3.0] Style/Theme/Plugin Finder
+    * Possibly via merging styles/themes in the plugin system itself

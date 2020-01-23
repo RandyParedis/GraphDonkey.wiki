@@ -57,31 +57,51 @@ has the following parts (usually denoted in the order they are listed here):
 
 #### \_\_doc__
 The docstring at the beginning of your file allows you to name your plugin,
-give a description and denote authorship/copyright at the same time.
+give a description and denote an additional set of attributes.
 
 The text on the first line is seen as the plugin name, which is followed by any
-number of empty lines, before the description starts. Usually, you end this
-description with a set of quick references, like copyright, dates, version
-numbers and websites that contain more info or documentation. Finally, you may end
-with as many empty lines as you like.
+number of empty lines, before the description starts. Afterwards, you can add a
+few key-value pairs (in the form of `key: value`) to associate with your plugin.
+These can mainly be used for adding copyright, authorship, version numbers,
+documentation references, websites... Finally, you may end with as many empty
+lines as you desire.
+
+The documentation itself can be formatted with [John Gruber's markdown syntax][jg].
+As for the key-value pairs, these will be rendered with the keys in bold and the
+values w.r.t. the same markdown syntax as mentioned above. If your value is too
+long to fit on the same line, you must add a colon (`:`) at the beginning of the
+next line, before continuing your explanation. If your value is a url, it will
+become a clickable link without additional styling requirements. All whitespace
+surrounding the key-value pairs is trimmed.
+
+To show the author and the version of your plugin in the plugin browser (in the
+_Preferences_ window), their corresponding keys (`author` and `version`,
+case-insensitive) must be set. Otherwise, they will not be rendered.
 
 The existance of such a docstring is required for the plugins to flawlessly work
-together. Please be aware that the name of a plugin must be **unique** between all
-enabled plugins in the system.
+together. Please be aware that the name of a plugin **cannot be empty** and **must
+be unique** between all (enabled) plugins in the system.
 
-For instance, the bundled `Graphviz` plugin has the following docstring:
+For instance, an adapted version of the docstring for the bundled `Graphviz` plugin
+is given below.
 ```
 """Graphviz
 
 Render graphs in Graphviz/Dot format.
 
-Graphviz is open source graph visualization software. Graph visualization is a way of
-representing structural information as diagrams of abstract graphs and networks. It has
-important applications in networking, bioinformatics,  software engineering, database
-and web design, machine learning, and in visual interfaces for other technical domains.
+This plugin includes:
 
-Website:    https://www.graphviz.org/
+*   Syntax Highlighting and (LALR) Parsing for Graphviz-Files
+*   A rendering engine for Graphviz
+    + Rendering in `dot`, `neato`, `twopi`, ...
+    + Exporting to numerous filetypes
+    + Rendering AST structures to be shown
+*   Highly customizable
+
 Author:     Randy Paredis
+Website:    https://www.graphviz.org/
+Note:      '_Author_' refers to the creator of this plugin, not the software
+:           used behind the scenes.
 """
 ```
 
@@ -97,6 +117,16 @@ from main.extra import Constants
 
 # Import the all objects from the Engine module in the myplugin plugin
 from vendor.plugins.myplugin.Engine import *
+```
+
+#### ICON
+The `__init__.py` file allows for an optional `ICON` variable, that allows plugin
+creators to give their plugins an icon. Starting from the current plugin directory,
+the `ICON` variable expects a filename referring to an image for your plugin.
+
+Below is an annotated example, based on the `Graphviz` plugin.
+```
+ICON = "graphviz.png"   # Will look in the current directory for this image.
 ```
 
 #### TYPES
@@ -167,7 +197,7 @@ If your DSL has its own rendering engine that accepts the language as-is (withou
 looking through the AST), `lambda x, T: x` is enough for this function. When this
 value is undefined, or the function returns `None`, no rendering is performed.
     
-Below, you can find a working example, taken from the `graphviz` plugin:
+Below, you can find a working example, taken from the `Graphviz` plugin:
 ```
 kaywords = ["strict", "graph", "digraph", "node", "edge", "subgraph"]
 TYPES = {
@@ -213,7 +243,7 @@ more flexibility to the overall system.
 This property is not required and therefore it can be ignored if you have no
 desire for a custom rendering engine.
 
-Let's take a quick look at an example, adapted from the `graphviz` plugin.
+Let's take a quick look at an example, adapted from the `Graphviz` plugin.
 ```
 ENGINES = {
     "Graphviz": {
@@ -288,8 +318,8 @@ the following code:
 from main.extra.IOHandler import IOHandler
 Config = IOHandler.get_preferences() 
 ```
-The `Config` object is a singleton of type
-[`QSettings`](https://doc.qt.io/qt-5/qsettings.html).
+The `Config` object is a singleton of type [`QSettings`][qs] (and therefore it has
+the same limitations/features provided by that class).
 
 If you desire to have your own preferences as an option in the plugin, you can do
 so. Each engine section can hold the optional `preferences` key, which must hold
@@ -302,13 +332,21 @@ This subclass has a `preferences` member that refers to the `Config` singleton, 
 described above and two member functions: `rectify` and `apply`. `rectify` needs to
 set values from the `preferences` to the UI and `apply` does the opposite; it takes
 values from the UI and stores them in the `preferences`. The preferences to be
-added must be of the form `plugin/<plugin name>/<key>`, where `<plugin name>`
-stands for your plugin name and `<key>` stands for the value you're actually
-assigning.
+added are automatically added to the `plugin/<plugin-name>` group (to prevent
+overriding of exisiting values; changing this will inevoquably cause unexpected
+behaviour), where `<plugin-name>` is your plugin name (all spaces converted to
+dashes (`-`) and  `<key>` is the key you're actually assigning (see also
+[the `QSettings` page][qs] to make note of keylengths and platform-specific
+features).
 
-Remember to add default values in the `rectify` method!
+Remember to add default values when accessing the `preferences` from the `rectify`
+method!
 
-For more info, take a look at the `Settings` class in the bundled
+**YOU MAY ONLY READ FROM / WRITE TO THE `preferences` FROM THE `rectify` AND
+`apply` METHODS! ANY OTHER ACCESS IS DISCOURAGED AND CAN BREAK YOUR SETUP OF
+`GraphDonkey`!**
+
+For an example, take a look at the `Settings` class in the bundled
 `vendor.plugins.graphviz.Settings` module.
 
 #### Autocompletion
@@ -339,3 +377,5 @@ By default, the displayed list will be sorted alphabetically.
 [2]: https://doc.qt.io/qt-5/qimage.html#reading-and-writing-image-files
 [3]: https://github.com/lark-parser/lark
 [4]: https://github.com/RandyParedis/GraphDonkey/blob/master/main/extra/Parser.py
+[jg]: https://daringfireball.net/projects/markdown/syntax
+[qs]: https://doc.qt.io/qt-5/qsettings.html
