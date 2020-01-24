@@ -32,8 +32,9 @@ guarantee. To be certain, please revert to the latest tag
 ##### Requirements
 _See also `requirements.txt`._
 * `PyQt5`
-* `graphviz`
 * `lark-parser`
+* `chardet`
+* `markdown` (for displaying plugin info in preferences)
 * `pytest` (for testing purposes only)
 
 [ctrb]: https://github.com/RandyParedis/GraphDonkey/blob/master/CONTRIBUTING.md

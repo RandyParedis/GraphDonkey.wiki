@@ -50,6 +50,13 @@ massive security risk. **Do not use plugins that come from untrusted sources!**
 I am not responsible for any malicious plugins that exist out there. When in
 doubt ask an experienced user from the community to take a look at it.
 
+### requirements.txt
+Provides your plugin with additional information on extra python modules/packages
+that need to be installed. This is conveniant for users when installing this
+plugin. Packages that are automatically bundled with `GraphDonkey` (denoted on
+[the installation page][5]) do not have to be listed, seeing as they are required
+for the app to run.
+
 ### \_\_init__.py
 This file is the only required file in a plugin folder. Theoretically, it is
 not necessary for other files to exist, but may help in clarity. This file
@@ -377,5 +384,6 @@ By default, the displayed list will be sorted alphabetically.
 [2]: https://doc.qt.io/qt-5/qimage.html#reading-and-writing-image-files
 [3]: https://github.com/lark-parser/lark
 [4]: https://github.com/RandyParedis/GraphDonkey/blob/master/main/extra/Parser.py
+[5]: ./Installation
 [jg]: https://daringfireball.net/projects/markdown/syntax
 [qs]: https://doc.qt.io/qt-5/qsettings.html
