@@ -176,24 +176,41 @@ identified with another dictionary containing the following keys.
         be used as a special kind of comment.
         * `error`: For underlining a certain word with an error line. While
         possible, this value should be considered bad practice.
+    * `global`: Optional boolean value. Corresponds to the `/g` modifier in Perl
+    regular expressions. When `True`, the pattern will be matched against the full
+    text, otherwise the text is matched by line. This is incredibly useful for
+    multiline patterns, but is a more expensive operation. In fact, it is
+    discouraged to use this for single line matches. Defaults to `False`.
     * `regex`: Optional, but when omitted the `start` and `end` keys need to be
-    present. Indicates the regex to use. This is either a pattern string (see
+    present. Indicates the regex to use. This is either a `pattern` string (see
     below), or yet another dictionary.
-        * `pattern`: The pattern string to use. This is a 
-        [`QRegExp`](https://doc.qt.io/archives/qt-4.8/qregexp.html) pattern, as
-        defined in the `Qt` documentation, or a list of words that need to match
-        on word bounds. The latter option is rather useful for adding keywords and
-        such.
-        * `caseInsensitive`: Optional. When `True`, the pattern will be checked
-        case-insensitively.
-    * `start`: Must be present if `regex` is absent. Used to indicate multiline
-    highlights. Accepts the same as the `regex` key and indicates the start of
-    your multiline match.
-    * `end`: Must be present if `regex` is absent. Used to indicate multiline
-    highlights. Accepts the same as the `regex` key and indicates the end of
-    your multiline match.
-    * `exclude`: When `start` and `end` are present, this regex indicates which
-    pattern to ignore in a multiline match. Accepts the same as the `regex` key.
+        * `pattern`: The pattern string to use. This is a [PCRE][7] pattern or a
+        list of words that need to match on word bounds (`\b`). The latter option
+        is rather useful for adding keywords and other lists.
+        * `insensitive`: Optional boolean value. When `True`, the pattern will be
+        checked case-insensitively. Corresponds to the `/i` modifier in Perl
+        regular expressions. Defaults to `False`.
+        * `single`: Optional boolean value. Corresponds to the `/s` modifier in
+        Perl regular expressions. When `True`, the dot (`.`) in the pattern string
+        is allowed to match any character in the subject string, otherwise it will
+        not match newlines. Defaults to `False`.
+        * `multiline`: Optional boolean value. Applies the `/m` modifier in Perl
+        regular expressions. When `True`, it ensures the caret (`^`) and dollar
+        sign (`$`) match the beginning and end of a line (and a string),
+        respectively. Only makes sense when `global` (see above) is `True`.
+        Otherwise, this key does not do anything. Defaults to `False`.
+        * `extended`: Optional boolean value. Corresponds to the `/x` modifier in
+        Perl regular expressions. When `True`, any non-escaped whitespace in the
+        pattern string is ignored. Additionally, line comments can be added with
+        an unescaped hash (`#`). This allows you to increase the readability of
+        your pattern. Defaults to `False`.
+        * `unicode`: Optional boolean value. Corresponds to the `/u` modifier in
+        Perl regular expressions. When `True`, matching with full unicode is
+        enabled. Defaults to `False`.
+        * `ungreedy`: Optional boolean value. Inverts the greediness of the
+        qualifiers when `True`. Zero or more (`*`), one or more (`+`), zero or one
+        (`?`) and any number between `a` and `b` (`{a, b}`) will become lazy, while
+        their lazy counterparts become greedy. Defaults to `False`.
 * `converter`: A mapping (dictionary) of an engine name (see below) to a function
 representing the input for the engine. This allows multiple engines to be used for
 the same DSL. The function has two parameters `text` and `tree` and must return a
@@ -217,7 +234,7 @@ TYPES = {
             {
                 "regex": {
                     "pattern": keywords,    # Any of the above-defined keywords
-                    "caseInsensitive": True
+                    "insensitive": True
                 },
                 "format": "keyword"
             },
@@ -228,9 +245,12 @@ TYPES = {
             },
             ...
             {
-                "start": "/\\*",
-                "end": "\\*/",
-                "format": "comment"
+                "regex": {
+                    "pattern": "/\\*.*?\\*/",
+                    "single": True
+                },
+                "format": "comment",
+                "global": True
             }
         ],
         "converter": {
@@ -385,5 +405,7 @@ By default, the displayed list will be sorted alphabetically.
 [3]: https://github.com/lark-parser/lark
 [4]: https://github.com/RandyParedis/GraphDonkey/blob/master/main/extra/Parser.py
 [5]: ./Installation
+[6]: https://doc.qt.io/qt-5/qregularexpression.html
+[7]: https://perldoc.perl.org/perlre.html
 [jg]: https://daringfireball.net/projects/markdown/syntax
 [qs]: https://doc.qt.io/qt-5/qsettings.html
