@@ -156,8 +156,8 @@ plugin's root directory.
 * `semantics`: A classname that can be used to do semantic analysis of a parse
 tree. This class must ideally inherit from `main.editor.Parser.CheckVisitor`. We
 refer to [this class' documentation][4], the bundled
-`vendor.plugins.graphviz.CheckDot` class and section "_Autocompletion_" on this
-page for more information.
+`vendor.plugins.graphviz.CheckDot` class and sections "_Autocompletion_" and
+"_Smart Line Indentation_" at the bottom of this page for more information.
 * `highlighting`: A list of highlighting rules, ordened to their importance (i.e.
 rule 1 will be applied first, next rule 2, afterwards rule 3...). Such a rule is
 identified with another dictionary containing the following keys.
@@ -396,6 +396,26 @@ you may use these methods to define a set of context-specific autocompletion
 attributes.
 
 By default, the displayed list will be sorted alphabetically.
+
+#### Smart Line Indentation
+Most languages experience an increase in readability when you use indentation every
+time a new scope opens. These days, almost every single editor automates this
+principle by implementing an auto-indent feature. And `GraphDonkey` is not falling
+behind!
+
+Alas, most indentation specifics are language specific (i.e. `Python` prefers
+indentation after a colon (`:`), but `Java`, `C++` and most similar languages
+prefer this to be behind an opening brace (`{`)). Seeing as `GraphDonkey` allows
+numerous languages, it makes more than sense that the logic of such indentation
+can be set in the file type specification.
+
+Similar as the autocompletion (see above), the class that handles the semantic
+analysis has an `indent` and an `obtain` function. The former allows you to set
+a specific indentation for a scope, while the latter helps obtaining the
+indentation level for any line.
+
+See the `vendor.plugins.Graphviz.CheckDot.CheckDotVisitor` and the
+`main.editor.Parser.CheckVisitor` classes for more info on how to do this.
 
 
 [1]: https://github.com/RandyParedis/GraphDonkey/issues
