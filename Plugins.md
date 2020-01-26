@@ -28,11 +28,9 @@ will be combined together, take a look at this schematic representation:
 
 ![workflow](workflow.svg)
 
-All that a creator of a plugin must do is define the `convert` methods in the nodes
-in the above schema. How you go about doing this will be described below. The text
-on the edges shows which input and output data is used.
-
-Plugins basically can be used to select different `convert` methods.
+All that a creator of a plugin must do is define the `transformer` and the
+`converter` in the nodes in the above schema. How you go about doing this will be
+described below. The text on the edges shows which input and output data is used.
 
 
 ## Plugin File Structure
@@ -211,7 +209,7 @@ identified with another dictionary containing the following keys.
         qualifiers when `True`. Zero or more (`*`), one or more (`+`), zero or one
         (`?`) and any number between `a` and `b` (`{a, b}`) will become lazy, while
         their lazy counterparts become greedy. Defaults to `False`.
-* `converter`: A mapping (dictionary) of an engine name (see below) to a function
+* `transformer`: A mapping (dictionary) of an engine name (see below) to a function
 representing the input for the engine. This allows multiple engines to be used for
 the same DSL. The function has two parameters `text` and `tree` and must return a
 string that can be used as an input for the engine. `text` represents the text
@@ -253,7 +251,7 @@ TYPES = {
                 "global": True
             }
         ],
-        "converter": {
+        "transformer": {
             "Graphviz": lambda x, T: x
         }
     }

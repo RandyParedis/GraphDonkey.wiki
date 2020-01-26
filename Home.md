@@ -27,6 +27,18 @@ Take a look at [this page](./Bugs), or leave it with the [community][issues].
 Yes. Absolutely! If it's really custom, you might need to 
 [create your own plugin][plugin], otherwise, I suggest you'd look
 [right here][issues] to see if your plugin exists already.
+* _When I open my file in another editor, newlines weren't recorded._<br/>
+It may seem this way, but that's not the case. When you have a file open in
+`GraphDonkey`, at the bottom on the main window, you can find a menu that has
+one of the following values. If this value does not correspond to your operating
+system, this is the issue you're experiencing.
+    * `Posix (LF)`: Sets the line separator to classic Posix (Linux and Mac OSX)
+    separators. This corresponds to the line feed (`\n`) character.
+    * `Mac OS [Pre-OSX] (CR)`: Sets the line separators to the old Mac OS way of
+    ending lines, namely the carriage return (`\r`) character. Note that OSX uses
+    the default Posix line endings!
+    * `Windows (CRLF)`: Sets the line separator to a carriage return (`\r`),
+     followed by a line feed (`\n`), which is used by Windows systems.
 * _Do you have plans for the future?_<br/>
 Loads. `GraphDonkey` will keep on evolving as long as there is interest by me or
 the community. Take a look at [this page](./Future) to see what I've planned for
