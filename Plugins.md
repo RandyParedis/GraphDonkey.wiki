@@ -55,6 +55,12 @@ plugin. Packages that are automatically bundled with `GraphDonkey` (denoted on
 [the installation page][5]) do not have to be listed, seeing as they are required
 for the app to run.
 
+This file also collects all requirements and allows users to install them
+**before** enabling using your plugin. This is incredibly useful and bypasses any
+additional overhead in sharing your plugin with others. The syntax of this file
+**must** be the [Python PIP Requirements][8] syntax in order for this to work 
+correctly.
+
 ### \_\_init__.py
 This file is the only required file in a plugin folder. Theoretically, it is
 not necessary for other files to exist, but may help in clarity. This file
@@ -218,10 +224,34 @@ inside the editor window and `tree` is the AST thereof.<br/>
 If your DSL has its own rendering engine that accepts the language as-is (without
 looking through the AST), `lambda x, T: x` is enough for this function. When this
 value is undefined, or the function returns `None`, no rendering is performed.
+* `snippets`: Optional dictionary that allows you to set a group of predefined 
+snippets with their names that become available for the given file type. They are
+not added to the _Snippets_ window, but are added behind the scenes. **User-defined
+snippets will take precedence over plugin-defined ones.** For instance, if a user
+has defined a snippet with name `My Snippet` and an enabled plugin for this file
+type also uses this name in defining a snippet, the user-defined one will be
+chosen over the plugin-defined snippet.<br/>
+Nevertheless, it is discouraged to add snippets for the sake of adding snippets.
+Only add them if they allow for a better user experience, for instance when certain
+sentences are commonly used in your language.
+* `paired`: Optional list of which groups to pair together (will only work for
+single-character pairs). Pairing implies that when the first character of a pair
+is typed, the second one is inserted as well, a technique you see very often in
+code editors. On top of that, the bracket highlighting in the code editor is also
+linked to this value list (unless the opening and closing are the same
+character [see also the known bugs](./Bugs)). The list consists of individual pairs
+that work
+accordingly.<br/>
+By default, this list pairs all common brackets (i.e. parentheses (`(...)`),
+braces (`{...}`) and square brackets (`[...]`)) and single (`'...'`) and double
+(`"..."`) quotes. The default value for this key is therefore given as follows:
+<br/>
+`[("(", ")"), ("{", "}"), ("[", "]"), ('"', '"'), ("'", "'")]`<br/>
+To remove pairing, set this value to the empty list (`[]` or `list()`).
     
-Below, you can find a working example, taken from the `Graphviz` plugin:
+Below, you can find a working example, based on the `Graphviz` plugin:
 ```
-kaywords = ["strict", "graph", "digraph", "node", "edge", "subgraph"]
+keywords = ["strict", "graph", "digraph", "node", "edge", "subgraph"]
 TYPES = {
     "Graphviz": {
         "extensions": ["canon", "dot", "gv", "xdot", "xdot1.2", "xdot1.4"],
@@ -253,7 +283,14 @@ TYPES = {
         ],
         "transformer": {
             "Graphviz": lambda x, T: x
-        }
+        },
+        "snippets": {
+            "FSA Start Node": "start [label=\"\", shape=none, width=0];",
+            "FSA End Node": "end [shape=doublecircle];"
+        },
+        "paired": [
+            ("{", "}"), ("[", "]"), ("<", ">"), ('"', '"')
+        ]
     }
 }
 ```
@@ -425,5 +462,6 @@ See the `vendor.plugins.Graphviz.CheckDot.CheckDotVisitor` and the
 [5]: ./Installation
 [6]: https://doc.qt.io/qt-5/qregularexpression.html
 [7]: https://perldoc.perl.org/perlre.html
+[8]: https://pip.readthedocs.io/en/1.1/requirements.html
 [jg]: https://daringfireball.net/projects/markdown/syntax
 [qs]: https://doc.qt.io/qt-5/qsettings.html

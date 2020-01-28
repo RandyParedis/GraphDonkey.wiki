@@ -19,10 +19,7 @@ Constant | Meaning
 `APP_VERSION_NAME` | The name of the app version.
 `APP_ICON` | A `QIcon` reference to the `GraphDonkey` icon.
 `LINE_ENDING` | The `QTextEdit` line/block separator `\u2029`.
-`BRACKETS_OPEN` | The list of characters that open a paired bracket set.
-| | _The elements correspond to the `BRACKETS_CLOSE` list._
-`BRACKETS_CLOSE` | The list of characters that close a paired bracket set.
-| | _The elements correspond to the `BRACKETS_OPEN` list._
+`BRACKETS` | The list of pairs that define the default (open, close) sets.
 `FILE_TYPES` | A list of fallback filenames used in the plugin export system.
 
 Additionally, there are a few functions there that handle with easy creation and lookup
