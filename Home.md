@@ -6,6 +6,12 @@ bugreport or other issue [right here][issues].
 
 Take a deep breath and allow `GraphDonkey` to do the donkey work for you!
 
+_**NOTE:** Be aware the documentation refers to an update in the near future and
+therefore will not necessarily apply to your current installation.<br/>
+Thank you for your patience!_
+
+---
+
 ### Frequently Asked Questions
 #### General FAQ
 * **_How did `GraphDonkey` come to be?_**<br/>

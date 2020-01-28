@@ -238,16 +238,16 @@ sentences are commonly used in your language.
 single-character pairs). Pairing implies that when the first character of a pair
 is typed, the second one is inserted as well, a technique you see very often in
 code editors. On top of that, the bracket highlighting in the code editor is also
-linked to this value list (unless the opening and closing are the same
-character [see also the known bugs](./Bugs)). The list consists of individual pairs
-that work
+linked to this value list. The list consists of individual pairs that work
 accordingly.<br/>
 By default, this list pairs all common brackets (i.e. parentheses (`(...)`),
 braces (`{...}`) and square brackets (`[...]`)) and single (`'...'`) and double
 (`"..."`) quotes. The default value for this key is therefore given as follows:
 <br/>
 `[("(", ")"), ("{", "}"), ("[", "]"), ('"', '"'), ("'", "'")]`<br/>
-To remove pairing, set this value to the empty list (`[]` or `list()`).
+To remove pairing, set this value to the empty list (`[]` or `list()`).<br/>
+_**Hint:** You can use multiple characters for each opening and closing sequence!
+This becomes useful for matching `if ... end` groups and the likes._
     
 Below, you can find a working example, based on the `Graphviz` plugin:
 ```

@@ -9,8 +9,7 @@ at all (this is a general lifeline).
 For `GraphDonkey`, some bugs are common and known by me, which I've listed
 below. These are on the top of the list to be fixed in a future version.
 
-* Bracket Matching when opening and closing are the same character is not possible
-* Bracket Matching of multiple characters cannot be done.
+* Auto-Indentation for Graphviz files does strange things. Needs to be revised.
 
 Did you run into another error or a bug? [Please let me know!][issues]
 

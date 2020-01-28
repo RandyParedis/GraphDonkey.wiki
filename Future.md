@@ -2,7 +2,6 @@ Below, I've listed all features I'd like to see in future versions.
 [Feel free to suggest new ideas and features!](
 https://github.com/RandyParedis/GraphDonkey/issues)
 * [0.2.0] Add full-on plugin system
-    * Allow custom snippets for specific engines
 * [0.2.1] Automatic install of updates
 * [0.2.1] Allow for uninstall :(
 * [0.2.1] Allow for clearing of preferences from system
@@ -12,7 +11,9 @@ users. Possible expansions include:
         - _attribute checking?_
         - _xdot?_
         - html syntax highlighting + parsing
-    - Extend flowchart language to allow for function/procedure calls
+    - Extend flowchart language
+        - allow for function/procedure calls
+        - Add bracket matching and autocompletion
     - lark (to give language designers a quick start)
     - Regex to FSA
     - JSON to Tree
