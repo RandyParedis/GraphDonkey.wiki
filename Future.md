@@ -13,6 +13,7 @@ users. Possible expansions include:
         - html syntax highlighting + parsing
     - Extend flowchart language
         - allow for function/procedure calls
+        - Auto-Indentation
         - Add bracket matching and autocompletion
     - lark (to give language designers a quick start)
     - Regex to FSA
