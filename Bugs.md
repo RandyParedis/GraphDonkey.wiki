@@ -9,7 +9,7 @@ at all (this is a general lifeline).
 For `GraphDonkey`, some bugs are common and known by me, which I've listed
 below. These are on the top of the list to be fixed in a future version.
 
-* Auto-Indentation for Graphviz files does strange things. Needs to be revised.
+_There are no known bugs at this point in time._
 
 Did you run into another error or a bug? [Please let me know!][issues]
 
