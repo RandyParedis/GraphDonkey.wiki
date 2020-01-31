@@ -1,7 +1,6 @@
 Below, I've listed all features I'd like to see in future versions.
-[Feel free to suggest new ideas and features!](
-https://github.com/RandyParedis/GraphDonkey/issues)
-* [0.2.0] Add full-on plugin system
+[Feel free to suggest new ideas and features!][issues]
+
 * [0.2.1] Automatic install of updates
 * [0.2.1] Allow for uninstall :(
 * [0.2.1] Allow for clearing of preferences from system
@@ -49,3 +48,5 @@ users. Possible expansions include:
 * [1.3.0] Style/Theme/Plugin Finder
     * Possibly via merging styles/themes in the plugin system itself
     * Online Plugin Library?
+
+[issues]: https://github.com/RandyParedis/GraphDonkey/issues
