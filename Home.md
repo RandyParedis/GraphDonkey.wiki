@@ -6,10 +6,6 @@ bugreport or other issue [right here][issues].
 
 Take a deep breath and allow `GraphDonkey` to do the donkey work for you!
 
-_**NOTE:** Be aware the documentation refers to an update in the near future and
-therefore will not necessarily apply to your current installation.<br/>
-Thank you for your patience!_
-
 ---
 
 ### Frequently Asked Questions
@@ -37,18 +33,17 @@ It depends on what you want to do, but [this page](./Installation) will help you
 achieve your goals!
 
 * **_Do I need `Python`/`Qt` to run `GraphDonkey`?_**<br/>
-No. Not if you're using `Linux` (or possibly `Mac`). It will become available for
-other operating systems shortly. Of course, you can always clone the repository
-(with its submodules) and work from there.
+This depends on your installation requirements (see also previous FAQ). If you
+installed this from source (i.e. using the repository), you do; otherwise this
+is not necessary. Just install from executable (confirmed to work on Linux and
+Windows) and Bob's your uncle!
 
-* **_Is it possible to change the set snippets for a plugin?_**<br/>
-Yes and no. Plugin creators are only encouraged to add snippets that can be useful
-for any user of that language. That being said, you may desire having other values
-for these snippets, because they make more sense, fit you better or any other
-reason. To do so, you can open the _Snippets_ window and override the values set
-by the plugin creator, but you cannot remove them.<br/>
-_If you know what it is you're doing, you could also edit the plugin file to
-your liking, but this is generally discouraged._
+* **_I want to edit a file that requires root access. Can I do that?_**<br/>
+Technically, you can, but **you shouldn't**. Files and folders that require
+root/administrator access are generally configuration and setup files. These files
+generally do not describe a graphic that `GraphDonkey` can render. On top of that,
+to prevent (untrusted) plugins to mess up your system, it is **highly
+discouraged** to run `GraphDonkey` as administrator.
 
 #### Plugins and Languages
 * **_I really don't like `Graphviz`. Can I still use `GraphDonkey`?_**<br/>
@@ -58,6 +53,24 @@ bundled by default with the app, but using the flexible plugin system, anything
 that turns text into (binary) image data can be used instead. Take a look through
 [the user base][issues] to see if the plugin you desire is offered somewhere, or
 [read up on how to create your own plugins][plugin].
+
+* **_I get a plugin error upon installation. What do I do?_**<br/>
+Contact the creator of the plugin. Nine times out of ten, the plugin requires
+additional sources to be installed (which should be denoted in the plugin's
+documentation). Plugins from `GraphDonkey` should not have access to the system
+setup,or require root access (mainly because this is unsafe).<br>
+The creator of the plugin should be able to explain what you have to do for the
+plugin to work on your system.<br/>
+_**Note:** As always, do not use plugins from untrusted sources._
+
+* **_Is it possible to change the set snippets for a plugin?_**<br/>
+Yes and no. Plugin creators are only encouraged to add snippets that can be useful
+for any user of that language. That being said, you may desire having other values
+for these snippets, because they make more sense, fit you better or any other
+reason. To do so, you can open the _Snippets_ window and override the values set
+by the plugin creator, but you cannot remove them.<br/>
+_If you know what it is you're doing, you could also edit the plugin file to
+your liking, but this is generally discouraged._
 
 * **_I have a custom language. Can I use it in `GraphDonkey`?_**<br/>
 Yes. Absolutely! If it's really custom, you might need to 

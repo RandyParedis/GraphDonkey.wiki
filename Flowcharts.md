@@ -1,4 +1,3 @@
-# Pseudocode / Flowcharts
 One of the new filetypes possible in the editor is _pseudocode_. Pseudocode is
 no complex new language, but a set of basic keywords (that are used by all major
 languages these days) joined together with natural language for upmost

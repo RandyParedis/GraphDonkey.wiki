@@ -1,4 +1,3 @@
-# Formatting and File/Folder Structure
 This page is mainly for [contributers][ctrb] to this repository and
 describes a set of rules that all files must follow. This ensures readability,
 visibility and clarity of changes and/or features while at the same time providing

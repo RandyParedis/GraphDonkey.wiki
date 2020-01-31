@@ -1,5 +1,3 @@
-# Plugins
-
 Software should not be a mess of hardcoded features. In fact, it grows and
 changes over time. On top of that, some users of the software might ought it
 important for very specific features to be part of a bigger whole.
@@ -60,6 +58,13 @@ This file also collects all requirements and allows users to install them
 additional overhead in sharing your plugin with others. The syntax of this file
 **must** be the [Python PIP Requirements][8] syntax in order for this to work 
 correctly.
+
+This is the only way to allow for additional packages to be installed, due to
+security reasons. _**`GraphDonkey` must never be ran as administrator and should
+not require such access.**_ All plugins and requirements will be installed locally
+to prevent misuse of this system. If other packages are required, it is essential
+to denote this in the README/documentation of the plugin. This way, your users
+have the fate of their systems in their own hands.
 
 ### \_\_init__.py
 This file is the only required file in a plugin folder. Theoretically, it is

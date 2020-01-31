@@ -1,4 +1,3 @@
-# Constants
 Even though `GraphDonkey` is widely customizable, there are a predefined set of
 constants that exist throught the system. These cannot be changed and are used on
 numerous occasions. If you are [making a plugin](./Plugins), you might want to use
