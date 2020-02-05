@@ -22,13 +22,18 @@ users. Possible expansions include:
     - Mermaid Engine
     - PlantUML Engine
     - math functions/plots (similar to geogebra) (animation via gifs?)
+    - Lindenmayer Systems / L-Systems?
+    - Brainfuck? (how to represent?)
+    - Timeline representation
 * [0.3.0] Extend with more complex ways of rendering
-    - Text/HTML Engine
+    - OGDF Engine
+    - Text/HTML View
         - HTML
         - Markdown
-    - OGDF Engine
-    - 3D Engine?
+    - 3D View?
+    - PDF View?
 * [0.3.1] Allow for animation in rendering of 3D/OGDF
+* [0.4.0] Add "project browser"
 * [1.0.0] Interactive view of DOT files
   * Similar to XDot
   * Onclick of node: edit features
