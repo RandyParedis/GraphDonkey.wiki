@@ -18,6 +18,7 @@ The `wontfix` label is usually associated with bugs that will not get a
 solution. This is often used if there are things beyond the developer's control.
 Alas, `GraphDonkey` is not in the clear for issues like this. The following
 list is a list of bugs that will not be fixed because of the explained reason.
+Thank you for your understanding.
 
 * Copying and cutting text from the editor before closing it clears the
 clipboard.
@@ -25,5 +26,9 @@ clipboard.
   reference to the copied data, instead of the actual data. When the application
   closes, this reference isn't pointing to anything anymore. Without the use of
   a proper clipboard manager, this issue cannot be fixed.
+* `Windows` does strange things w.r.t. fonts and external monitors. This issue
+results in the application font changing when dragging the _Welcome Wizard_ from
+the monitor to monitor. This issue has been marked as an OS issue and therefore
+won't be fixed in `GraphDonkey` itself.
 
 [issues]: https://github.com/RandyParedis/GraphDonkey/issues
