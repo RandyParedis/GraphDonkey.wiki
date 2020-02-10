@@ -1,4 +1,7 @@
 ##### _Jack-in-a-Box_ Release
+* [0.2.1] Added wizards
+  * First use
+  * Uninstall/update/clear cache
 * [0.2.0] Added extensive (and customizable) plugin system that allows for full
 flexibility of file types, rendering engines, autocompletion options and
 preferences.

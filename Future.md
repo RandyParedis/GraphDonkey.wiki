@@ -1,9 +1,6 @@
 Below, I've listed all features I'd like to see in future versions.
 [Feel free to suggest new ideas and features!][issues]
 
-* [0.2.1] Automatic install of updates
-* [0.2.1] Allow for uninstall :(
-* [0.2.1] Allow for clearing of preferences from system
 * [0.2.2] Add more plugins by default (to allow numerous possibilities for new)
 users. Possible expansions include:
     - Extend dot/graphviz itself
