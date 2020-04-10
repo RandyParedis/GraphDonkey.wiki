@@ -10,11 +10,12 @@ For `GraphDonkey`, some bugs are common and known by me, which I've listed
 below. These are on the top of the list to be fixed in a future version.
 
 * When the _Preferences_ are applied, the cursor jumps to the end of the line.
-* Exporting currently crashes the system
+* Exporting currently crashes the system.
 * `GraphDonkey` is slow, because it checks and draws every cursor position
 change. This negates the performance, the bigger the file gets.
 * Opening a file when you already have a saved file open overwrites the
 existing open file.
+* Autocompletion before brackets and quotes removes the brackets and quotes.
 
 Did you run into another error or a bug? [Please let me know!][issues]
 
