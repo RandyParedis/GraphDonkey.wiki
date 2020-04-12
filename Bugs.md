@@ -16,6 +16,7 @@ change. This negates the performance, the bigger the file gets.
 * Opening a file when you already have a saved file open overwrites the
 existing open file.
 * Autocompletion before brackets and quotes removes the brackets and quotes.
+* Shift + Home not working.
 
 Did you run into another error or a bug? [Please let me know!][issues]
 
