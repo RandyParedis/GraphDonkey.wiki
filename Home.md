@@ -10,13 +10,6 @@ Take a deep breath and allow `GraphDonkey` to do the donkey work for you!
 
 ### Frequently Asked Questions
 #### General FAQ
-* **_How did `GraphDonkey` come to be?_**<br/>
-For my master dissertation, I required a lot of Finite State Automata to
-graphically substantiate my thought process and sourcecode. I knew of `Graphviz`
-and `PlantUML`, but I found the whole necessity of having multiple applications
-open at the same time a hassle. So I did what any computer scientist would do:
-I started building an app from scratch.
-
 * **_What was `GraphDonkey` written in?_**<br/>
 `GraphDonkey` is a `Python` application, version `3.6` (and up). It makes use of
 the `Qt` binding called `PyQt5` in order to create the actual graphical user
