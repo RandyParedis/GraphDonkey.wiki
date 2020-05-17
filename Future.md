@@ -31,6 +31,7 @@ Below, I've listed all features I'd like to see in future versions.
     - Table View (CSV/TSV files)?
     - 3D View?
 * [0.3.1] Add animation possibility
+  * Add "trace" visualizer/file format to show a trace of a datastructure
 * [0.4.0] Add "project browser"
 * [1.0.0] Interactive view of DOT files
   * Similar to XDot
@@ -41,14 +42,8 @@ Below, I've listed all features I'd like to see in future versions.
 * [1.0.0] Add mouse control section to 'Shortcuts' in the Preferences
   * Rename 'Shortcuts' to 'Controls'
 * [1.1.0] Add all different node and edge types in interactive mode
-* [1.2.0] Add Python scripting engine for live-showing of graph updates
-  * This will allow container algorithms to be checked visually
-  * Defaultly via 'open'?
-  * Toggling of modes
-  * How? Run python script and use all captured output as input for graphviz.
-  * Can be done with a custom engine!
-* [1.3.0] Multiple Languages (i18n)
-* [1.3.0] Style/Theme/Plugin Finder
+* [1.2.0] Multiple Languages (i18n)
+* [1.2.0] Style/Theme/Plugin Finder
     * Possibly via merging styles/themes in the plugin system itself
     * Online Plugin Library?
 
