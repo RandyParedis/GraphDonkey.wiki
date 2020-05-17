@@ -1,12 +1,17 @@
 Below, I've listed all features I'd like to see in future versions.
 [Feel free to suggest new ideas and features!][issues]
 
-* [0.2.2] Add more plugins by default (to allow numerous possibilities for new)
-users. Possible expansions include:
+(See also `text.txt` in the `version` branch)
+
+* [0.2.3] Add more plugins by default (to allow numerous possibilities for new users). Possible expansions include:
+    - Lindenmayer Systems / L-Systems
+    - math functions/plots (similar to geogebra) (animation via gifs?)
+      - Matplotlib Engine?
+    - PlantUML Engine
+    - Mermaid Engine
     - Extend dot/graphviz itself
         - _attribute checking?_
         - _xdot?_
-        - html syntax highlighting + parsing
     - Extend flowchart language
         - allow for function/procedure calls
         - Auto-Indentation
@@ -14,22 +19,18 @@ users. Possible expansions include:
     - lark (to give language designers a quick start)
     - Regex to FSA
     - JSON to Tree
-    - pic
-    - plain/plain-ext
-    - Mermaid Engine
-    - PlantUML Engine
-    - math functions/plots (similar to geogebra) (animation via gifs?)
-    - Lindenmayer Systems / L-Systems?
-    - Brainfuck? (how to represent?)
-    - Timeline representation
+    - _plain/plain-ext (defer until OGDF?)_
+    - Timeline representation?
+* [0.2.4] Styling Update (make it all look better)
+* [0.2.4] Add Auto-Update
 * [0.3.0] Extend with more complex ways of rendering
     - OGDF Engine
-    - Text/HTML View
+    - (Rich)Text/HTML View
         - HTML
         - Markdown
+    - Table View (CSV/TSV files)?
     - 3D View?
-    - PDF View?
-* [0.3.1] Allow for animation in rendering of 3D/OGDF
+* [0.3.1] Add animation possibility
 * [0.4.0] Add "project browser"
 * [1.0.0] Interactive view of DOT files
   * Similar to XDot
