@@ -6,7 +6,7 @@ Below, I've listed all features I'd like to see in future versions.
 * [0.2.3] Add more plugins by default (to allow numerous possibilities for new users). Possible expansions include:
     - Lindenmayer Systems / L-Systems
     - math functions/plots (similar to geogebra) (animation via gifs?)
-      - Matplotlib Engine?
+      - [Matplotlib Engine](https://matplotlib.org/2.0.0/api/backend_qt5agg_api.html); See also: [this post](https://stackoverflow.com/questions/40652590/how-to-integrate-matplotlib-fumction-with-qgraphicview)
     - PlantUML Engine
     - Mermaid Engine
     - Extend dot/graphviz itself
