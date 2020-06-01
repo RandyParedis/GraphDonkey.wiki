@@ -303,9 +303,8 @@ TYPES = {
 #### ENGINES
 Engines allow users to render in a specific way. Without this property, all DSLs
 must be converted to a single uniform file reference, which in its turn can be
-rendered flawlessly, but this cannot always be done. Some users swear by
-`graphviz`, while others praise `PlantUML` instead. Long story short, this adds
-more flexibility to the overall system.
+rendered flawlessly. Some users swear by `graphviz`, while others praise `PlantUML`
+instead. Long story short, this adds more flexibility to the overall system.
 
 This property is not required and therefore it can be ignored if you have no
 desire for a custom rendering engine.
