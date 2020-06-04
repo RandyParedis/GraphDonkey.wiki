@@ -22,6 +22,8 @@ Below, I've listed all features I'd like to see in future versions.
     - _plain/plain-ext (defer until OGDF?)_
     - Timeline representation?
     - MetaDepth/EOL?
+    - Penrose
+        - https://www.popularmechanics.com/science/math/a32743509/cmu-penrose-math-equations-into-pictures/
 * [0.2.4] Styling Update (make it all look better)
 * [0.2.4] Add Auto-Update
 * [0.3.0] Extend with more complex ways of rendering
