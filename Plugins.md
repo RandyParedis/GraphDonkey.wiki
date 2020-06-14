@@ -14,6 +14,7 @@ maintaining a good base for future releases. If you have any issues or thoughts
 on the plugin system, please leave it [here][1], so it can be reviewed by
 other users and developers.
 
+
 ## What can be done with plugins?
 Within the scope of the `GraphDonkey` app, a plugin is either a rendering
 engine (complete with possible preferences), a file reference (including syntax
@@ -26,9 +27,28 @@ will be combined together, take a look at this schematic representation:
 
 ![workflow](workflow.svg)
 
-All that a creator of a plugin must do is define the `transformer` and the
-`converter` in the nodes in the above schema. How you go about doing this will be
-described below. The text on the edges shows which input and output data is used.
+The boxes indicate functions that are to be defined by the creator of the plugin,
+with the dotted shapes being optional. The standalone texts represent some
+instance types:
+  * `text`: The text from the editor.
+  * `tree`: The AST parse tree of the given text.
+  * `X`: Any type that is accepted as single input for the `Converter`. Whenever `X`
+  is a string that can also be interpreted as another language, it may be added to
+  the _Transform_ menu.
+  * `graph`: The graph that is to be drawn. This can be an SVG-definition, binary
+  data (that can be interpreted as an image), or a `QImage` object.
+  
+The `Parser` takes the `text` and creates an AST ("`tree`" in the figure). It also
+does a syntactic analysis of the tree. The AST cannot be created when there are
+syntax errors. Optionally, the AST is further analyzed by a `Visitor`, which does
+a semantic analysis. When this analysis results in at least one error, the process
+ends here. When no errors occur, both the `text` and the `tree` are inputted into 
+the `Transformer`, which outputs an object of an unspecified type, `X`. `X` can than
+be interpreted by the `Converter` in order to create a `graph`.
+
+When the `Converter` is a wrapper around an external tool (like _Graphviz_), it
+usually has a builtin parser. Hence, the `Transformer` may simply return the `text`
+as "transformed" data.
 
 
 ## Plugin File Structure
@@ -222,13 +242,15 @@ identified with another dictionary containing the following keys.
         their lazy counterparts become greedy. Defaults to `False`.
 * `transformer`: A mapping (dictionary) of an engine name (see below) to a function
 representing the input for the engine. This allows multiple engines to be used for
-the same DSL. The function has two parameters `text` and `tree` and must return a
-string that can be used as an input for the engine. `text` represents the text
+the same DSL. The function has two parameters `text` and `tree` and must return an
+object that can be used as an input for the engine. `text` represents the text
 inside the editor window and `tree` is the AST thereof.<br/>
 (Hint: the AST can be seen in the editor via "_View_ > _View Parse Tree_")<br/>
 If your DSL has its own rendering engine that accepts the language as-is (without
 looking through the AST), `lambda x, T: x` is enough for this function. When this
 value is undefined, or the function returns `None`, no rendering is performed.
+<br/>Furthermore, when the "engine name" is an extisting file type, the
+transformation will be added to the _Transform_ menu.
 * `snippets`: Optional dictionary that allows you to set a group of predefined 
 snippets with their names that become available for the given file type. They are
 not added to the _Snippets_ window, but are added behind the scenes. **User-defined

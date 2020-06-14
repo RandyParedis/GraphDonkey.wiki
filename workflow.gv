@@ -1,10 +1,23 @@
 digraph {
 	rankdir=LR;
-	start [label="", shape=none, width=0, height=0];
-	renderer [label="", shape=none, width=0, height=0];
-	converter [label="transformer"];
-	engine [label="converter"];
-	start -> converter [label="input text\nw.r.t. file type"];
-	converter -> engine [label="new text\n  w.r.t. engine spec"];
-	engine -> renderer [label="binary file data"];
+	text [shape=none];
+	{ rank=same;
+		parser [label="Parser", shape=box];
+		transformer [label="Transformer", shape=box];
+		X [shape=none];
+	}
+	visitor [label="Visitor", shape=box, style=dotted];
+	tree [shape=none];
+	
+	converter [label="Converter", shape=box];
+	g [label="graph", shape=none];
+	
+	tree:e -> visitor:w [arrowhead=vee, style=dotted];
+	text -> parser;
+	parser -> tree;
+	text:s -> transformer:w;
+	tree	:s -> transformer:e;
+	transformer:s -> X:n;
+	X -> converter;
+	converter -> g;
 }
