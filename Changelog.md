@@ -1,4 +1,12 @@
 ##### _Jack-in-a-Box_ Release
+* [0.2.2] Added plugins
+  * Drawing and L-Systems
+* [0.2.2] Added "Help" action that redirects to wiki
+* [0.2.2] Bugfixes
+  * Too long error messages don't resize the window anymore
+  * Status bar messages are now displayed on the correct height
+  * Removed items from the _Transform_ menu if impossible/useless (especially for
+  plugins that have an engine with another name than a filetype)
 * [0.2.1] Added wizards
   * First use
   * Uninstall/update/clear cache
