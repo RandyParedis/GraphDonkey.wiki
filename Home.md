@@ -43,9 +43,9 @@ discouraged** to run `GraphDonkey` as administrator.
 Of course! While it was originally built to only support `Graphviz`, it is no
 longer the case since `GraphDonkey Jack-in-a-Box v0.2.0`. `Graphviz` is still
 bundled by default with the app, but using the flexible plugin system, anything
-that turns text into (binary) image data can be used instead. Take a look through
-[the user base][issues] to see if the plugin you desire is offered somewhere, or
-[read up on how to create your own plugins][plugin].
+that turns text into (binary) image data can be used instead. Take a look
+[here][plugin] to see if the plugin you desire exists, or
+[read up on how to create your own plugins][create].
 
 * **_I get a plugin error upon installation. What do I do?_**<br/>
 Contact the creator of the plugin. Nine times out of ten, the plugin requires
@@ -67,7 +67,7 @@ your liking, but this is generally discouraged._
 
 * **_I have a custom language. Can I use it in `GraphDonkey`?_**<br/>
 Yes. Absolutely! If it's really custom, you might need to 
-[create your own plugin][plugin], otherwise, I suggest you'd look
+[create your own plugin][create], otherwise, I suggest you'd look
 [right here][issues] to see if your plugin exists already.
 
 #### Bugs
@@ -89,3 +89,4 @@ system, this is the issue you're experiencing.
 
 [issues]: https://github.com/RandyParedis/GraphDonkey/issues
 [plugin]: ./Plugins
+[create]: ./CreatePlugins
