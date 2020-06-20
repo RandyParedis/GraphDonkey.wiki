@@ -1,4 +1,24 @@
 ##### _Jack-in-a-Box_ Release
+* [0.2.3] Added plugins
+  * Drawing and L-Systems
+* [0.2.3] _Preferences_ now works more uniformly
+  * The _Preferences_ hardcoded features have now been reduced
+  * Reduced code complexity and duplicated code sections
+* [0.2.3] Changed actions/tools
+  * Added "Help" action that redirects to wiki
+  * Added status tips for all actions (but removed the tooltips)
+  * Added "Navigate" menu to house "Previous File", "Next File", "Goto Line" and
+  "Find and Replace".
+* [0.2.3] Bugfixes
+  * Too long error messages don't resize the window anymore
+  * Status bar messages are now displayed on the correct height
+  * Removed items from the _Transform_ menu if impossible/useless (especially for
+  plugins that have an engine with another name than a filetype)
+  * Disabled widgets now have a muted color
+* [0.2.2] Better Autocompleter
+* [0.2.1] Added wizards
+  * First use
+  * Uninstall/update/clear cache
 * [0.2.1] Added wizards
   * First use
   * Uninstall/update/clear cache
