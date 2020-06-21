@@ -9,6 +9,7 @@
   * Added status tips for all actions (but removed the tooltips)
   * Added "Navigate" menu to house "Previous File", "Next File", "Goto Line" and
   "Find and Replace".
+  * Added "Restart" action
 * [0.2.3] Bugfixes
   * Too long error messages don't resize the window anymore
   * Status bar messages are now displayed on the correct height
