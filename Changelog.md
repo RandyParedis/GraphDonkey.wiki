@@ -15,6 +15,9 @@
   * Removed items from the _Transform_ menu if impossible/useless (especially for
   plugins that have an engine with another name than a filetype)
   * Disabled widgets now have a muted color
+  * The recents menu now opens the correct files instead of only the last one
+  * Home button now works as intended
+  * Removing whitespace from beginning of line now triggers "isSaved" check
 * [0.2.2] Better Autocompleter
 * [0.2.1] Added wizards
   * First use
