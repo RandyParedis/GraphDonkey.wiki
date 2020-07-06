@@ -17,13 +17,16 @@
   plugins that have an engine with another name than a filetype)
   * Disabled widgets now have a muted color
   * The recents menu now opens the correct files instead of only the last one
-  * Home button now works as intended
+  * `Home` button now works as intended
   * Removing whitespace from beginning of line now triggers "isSaved" check
   * Navigating through the files now follow the shortcuts instead of also
   allowing `Ctrl+Tab` or `Ctrl+Shift+Tab`
   * Removed delay after shortcut edit update in preferences
   * Added possibility to add `Tab` and `Shift+Tab` to shortcut edits
   * Clearing of shortcut edit now also clears "invalidity" color
+  * Fixed segfault error for treeview
+  * "Restore Defaults" in _Preferences_ now does not reenable 
+  _Welcome Wizard_
 * [0.2.2] Better Autocompleter
 * [0.2.1] Added wizards
   * First use

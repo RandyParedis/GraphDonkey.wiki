@@ -10,10 +10,7 @@ For `GraphDonkey`, some bugs are common and known by me, which I've listed
 below. These are on the top of the list to be fixed in a future version.
 
 * The completer font size does not change with the preferences
-* The `home` key has some strange quirks
 * Automatic indentation is not working as it should
-* Treeview throws segfault on reopening after it was placed in full screen on
-external monitor
 
 Did you run into another error or a bug? [Please let me know!][issues]
 
