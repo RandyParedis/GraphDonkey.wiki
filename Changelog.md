@@ -27,6 +27,8 @@
   * Fixed segfault error for treeview
   * "Restore Defaults" in _Preferences_ now does not reenable 
   _Welcome Wizard_
+  * Multiline/selection action does not unnecessarily copy characters
+  anymore
 * [0.2.2] Better Autocompleter
 * [0.2.1] Added wizards
   * First use
