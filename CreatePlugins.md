@@ -276,6 +276,9 @@ braces (`{...}`) and square brackets (`[...]`)) and single (`'...'`) and double
 To remove pairing, set this value to the empty list (`[]` or `list()`).<br/>
 _**Hint:** You can use multiple characters for each opening and closing sequence!
 This becomes useful for matching `if ... end` groups and the likes._
+* `comments`: Optional field that allows the user to specify the line comment
+symbols. These are the characters that are placed at the front of a line whenever
+the _Toggle Comments_ action is called. Defaults to `"//"`.
     
 Below, you can find a working example, based on the `Graphviz` plugin:
 ```
@@ -318,7 +321,8 @@ TYPES = {
         },
         "paired": [
             ("{", "}"), ("[", "]"), ("<", ">"), ('"', '"')
-        ]
+        ],
+        "comments": "//"
     }
 }
 ```

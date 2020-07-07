@@ -1,13 +1,16 @@
 ##### _Jack-in-a-Box_ Release
-* [0.2.3] Added plugins
-  * Drawing and L-Systems
+* [0.2.3] Plugin Updates
+  * Added Drawing and L-Systems Plugin
+  * Plugins can now define comment toggle characters instead of the hardcoded
+  `//`.
 * [0.2.3] _Preferences_ now works more uniformly
   * The _Preferences_ hardcoded features have now been reduced
   * Reduced code complexity and duplicated code sections
 * [0.2.3] Changed actions/tools
   * Added "Help" action that redirects to wiki
   * Added status tips for all actions (but removed the tooltips)
-  * Added "Navigate" menu to house "Previous File", "Next File", "Goto Line" and
+  * Added "Navigate" menu to house "Previous File", "Next File",
+  "First File" (new action), "Last File" (new action), "Goto Line" and
   "Find and Replace".
   * Added "Restart" action
 * [0.2.3] Bugfixes
@@ -28,7 +31,8 @@
   * "Restore Defaults" in _Preferences_ now does not reenable 
   _Welcome Wizard_
   * Multiline/selection action does not unnecessarily copy characters
-  anymore
+  anymore (influences indentation, unindentation, toggling comments,
+  duplication...)
 * [0.2.2] Better Autocompleter
 * [0.2.1] Added wizards
   * First use
