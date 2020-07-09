@@ -276,9 +276,14 @@ braces (`{...}`) and square brackets (`[...]`)) and single (`'...'`) and double
 To remove pairing, set this value to the empty list (`[]` or `list()`).<br/>
 _**Hint:** You can use multiple characters for each opening and closing sequence!
 This becomes useful for matching `if ... end` groups and the likes._
-* `comments`: Optional field that allows the user to specify the line comment
-symbols. These are the characters that are placed at the front of a line whenever
-the _Toggle Comments_ action is called. Defaults to `"//"`.
+* `comments`: Optional field that allows the user to specify what happens when the
+user toggles the comments. It will always apply line comments to the selected text
+by preceding some symbols in front of the lines. The following values can be
+defined:
+    * `symbol`: The symbol(s) to use when commenting the text. This is the string
+    that will be preceded to the lines. Defaults to `//`.
+    * `indent`: Boolean value, whether or not to follow the indentation levels. This
+    is especially useful for indentation-sensitive DSLs. Defaults to `False`.
     
 Below, you can find a working example, based on the `Graphviz` plugin:
 ```
@@ -322,7 +327,10 @@ TYPES = {
         "paired": [
             ("{", "}"), ("[", "]"), ("<", ">"), ('"', '"')
         ],
-        "comments": "//"
+        "comments": {
+            "symbol": "//",
+            "indent": False
+        }
     }
 }
 ```

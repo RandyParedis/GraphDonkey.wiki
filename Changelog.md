@@ -33,6 +33,7 @@
   * Multiline/selection action does not unnecessarily copy characters
   anymore (influences indentation, unindentation, toggling comments,
   duplication...)
+  * Fixed auto-indentation
 * [0.2.2] Better Autocompleter
 * [0.2.1] Added wizards
   * First use
