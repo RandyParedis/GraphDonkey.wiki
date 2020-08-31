@@ -10,7 +10,6 @@ For `GraphDonkey`, some bugs are common and known by me, which I've listed
 below. These are on the top of the list to be fixed in a future version.
 
 * The completer font size does not change with the preferences
-* Automatic indentation is not working as it should
 
 Did you run into another error or a bug? [Please let me know!][issues]
 
@@ -22,11 +21,10 @@ list is a list of bugs that will not be fixed because of the explained reason.
 Thank you for your understanding.
 
 * Copying and cutting text from the editor before closing it clears the
-clipboard.
-  * This issue is linked to the OS. For efficiency, a clipboard stores a 
-  reference to the copied data, instead of the actual data. When the application
-  closes, this reference isn't pointing to anything anymore. Without the use of
-  a proper clipboard manager, this issue cannot be fixed.
+clipboard. This issue is linked to the OS. For efficiency, a clipboard stores a 
+reference to the copied data, instead of the actual data. When the application
+closes, this reference isn't pointing to anything anymore. Without the use of
+a proper clipboard manager, this issue cannot be fixed.
 * `Windows` does strange things w.r.t. fonts and external monitors. This issue
 results in the application font changing when dragging the _Welcome Wizard_ from
 the monitor to monitor. This issue has been marked as an OS issue and therefore

@@ -1,4 +1,6 @@
 ##### _Jack-in-a-Box_ Release
+* [0.2.3] Read-Only files are now checked
+  * When they're Read-Only, a warning is shown above the file contents
 * [0.2.3] Plugin Updates
   * Added Drawing and L-Systems Plugin
   * Plugins can now define comment toggle characters instead of the hardcoded
@@ -13,6 +15,7 @@
   "First File" (new action), "Last File" (new action), "Goto Line" and
   "Find and Replace".
   * Added "Restart" action
+  * Added actions for the tabbar
 * [0.2.3] Bugfixes
   * Too long error messages don't resize the window anymore
   * Status bar messages are now displayed on the correct height
@@ -34,6 +37,7 @@
   anymore (influences indentation, unindentation, toggling comments,
   duplication...)
   * Fixed auto-indentation
+  * Opening a file that's already open now opens the corresponding tab
 * [0.2.2] Better Autocompleter
 * [0.2.1] Added wizards
   * First use
