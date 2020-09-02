@@ -2,7 +2,7 @@
 * [0.2.3] Read-Only files are now checked
   * When they're Read-Only, a warning is shown above the file contents
 * [0.2.3] Plugin Updates
-  * Added Drawing and L-Systems Plugin
+  * Added (simple) Drawing and L-Systems Plugin
   * Plugins can now define comment toggle characters instead of the hardcoded
   `//`.
 * [0.2.3] _Preferences_ now works more uniformly

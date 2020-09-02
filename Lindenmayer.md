@@ -28,15 +28,15 @@ is `F` and the rules are as follows:
   * `F -> FG`
   * `G -> GF`
 
-Now, for the following depths (identified with `n`), we get the following
+Now, for the following depths (identified with `depth`), we get the following
 results:
 ```
-n = 0  :   F
-n = 1  :   FG
-n = 2  :   FGGF
-n = 3  :   FGGFGFFG
-n = 4  :   FGGFGFFGGFFGFGGF
-n = 5  :   FGGFGFFGGFFGFGGFGFFGFGGFFGGFGFFG
+depth = 0  :   F
+depth = 1  :   FG
+depth = 2  :   FGGF
+depth = 3  :   FGGFGFFG
+depth = 4  :   FGGFGFFGGFFGFGGF
+depth = 5  :   FGGFGFFGGFFGFGGFGFFGFGGFFGGFGFFG
 ...
 ```
 
@@ -48,9 +48,10 @@ usually only the lowercase letters are used) represent a jump to the next
 location (a gap).
 
 ##### Rotating the turtle
-When the string contains a `+`, the turtle rotates to the right (clockwise)
-over a specified angle. When a `-` is found, it rotates to the left (over the
-same angle, counter-clockwise).
+When the string contains a `+`, the turtle rotates to the left
+(counter-clockwise) over a specified angle. When a `-` is found, it rotates to
+the right (clockwise). Additionally, it is possible to rotate the turtle over
+an angle of 180 degrees by using a pipe (`|`).
 
 ##### Jumping back
 Often, it is a good idea to remember a previous position and angle, so we can
@@ -79,7 +80,7 @@ same (setting the angle to 36 degrees):
 ```
 angle is 36 d;
 Angle := 36 degrees;
-AnGLe : 36 deg;  // While accepted, this kind of casing is frowned upon
+AnGLe : 36 dEg;  // While accepted, this kind of casing should be frowned upon
 ANGLE = 36 d;
 ANGLE IS 36 DEGREES;
 ```
@@ -89,11 +90,11 @@ Additionally, the _rule_ statements will also be discussed.
 
 ##### Alphabets
 An alphabet is the set of symbols that are used in the rules and the axiom.
-Anything but `<`, `>`, `,`, `;`, `[`, `]`, `+` and `-` may become part of the
-alphabet (with the latter four being implicitly part of the alphabet). All
-characters (separated with commas) that need to be used, must appear in the
-alphabet. All symbols that appear in the alphabet, but don't appear in the
-heads of the production rules are implicitly marked as "constant", meaning
+Anything but `<`, `>`, `,`, `;`, `[`, `]`, `+`, `-` and `|` may become part
+of the alphabet (with the latter five being implicitly part of the alphabet).
+All characters (separated with commas) that need to be used, must appear in
+the alphabet. All symbols that appear in the alphabet, but don't appear in
+the heads of the production rules are implicitly marked as "constant", meaning
 that they represent a leaf in the produced string.
 
 The `KIND` of the alphabet is either `alpha` or `alphabet` (case-insenitive).
@@ -125,23 +126,31 @@ depth is 2;                  // must be one more than before
 S -> [N]+[N]-F;
 ```
 
-There can be **at most one** axiom per file.
+There must be **exactly one** axiom per file.
 
 ##### Angles
 There are two positions where an angle can be defined. The first is the
-starting angle, as discussed for the axiom. The second is as a generic
-angle that belongs to the `+` and `-` signs. An angle is either defined as
-degrees, or as radians. (_Note: there is currently no cocept of "pi" in the
-specification._) For degrees, the value must be followed by one of `d`, `deg`
-or `degrees` (case-insensitive). For radians, this must be one of `r`, `rad`
-or `radians` (case-insensitive). The `KIND` for the "turn left"/"turn right"
-angle is `angle` (again, case-insenstive). By default, the angle is 90
-degrees. There can be **at most one** angle definition per file.
+starting angle, as discussed for the axiom. The second is as the angle that
+belongs to the `+` and `-` signs, where `KIND` equals `angle+` or `angle-`
+respectively.  Alternatively, both angles can be set to the same value by
+simply using `angle` instead. They follow the unit circle definition, meaning
+the `+` angle acts as a leftwise rotation (counter-clockwise) and the `-`
+angle is a rightwise rotation (clockwise).
+
+An angle is either defined in degrees, or in radians.
+(_Note: there is currently no cocept of "pi" in the specification._) For
+degrees, the value must be followed by one of `d`, `deg` or `degrees`
+(case-insensitive). For radians, this must be one of `r`, `rad` or `radians`
+(case-insensitive).
+
+By default, the angle for both values is 90 degrees. There can be **at most
+one** full angle definition per file (where both the positive and the negative
+angles are defined).
 
 ##### Depth
 The depth of a system is the amount of iterations of replacements the axiom
 must undergo (w.r.t. the production rules). By default, this value is 1. The
-`KIND` for the depth is `n` or `depth` (case-insensitive). Only a **single**
+`KIND` for the depth is `depth` (case-insensitive). Only a **single**
 depth can be defined per file.
 
 ##### Rules
@@ -153,9 +162,12 @@ HEAD -> TAIL;
 Such a production rule identifies that the `HEAD` is to be replaced with the
 `TAIL`. The `HEAD` is a single symbol that appears in the alphabet and the
 `TAIL` can be any sequence of characters that appear in the alphabet
-(including `+`, `-`, `[` and `]`). Not all symbols from the provided
+(including `+`, `-`, `|`, `[` and `]`). Not all symbols from the provided
 alphabet must be identified by the set of all `HEADS`. By default, no two
-`HEAD`s can be the same.
+`HEAD`s can be the same (see _'Stochastic Systems'_ below).
+
+The `TAIL` can be omitted when the head is to be removed from the generating
+stream. This is the same as using `+-` as a `TAIL`.
 
 #### Stochastic Systems
 A stochastic system introduces randomness. If the head of a production rule
@@ -182,7 +194,8 @@ be an integer.
 
 ## Examples
 To illustrate the L-Systems in `GraphDonkey`, let's take a look at some
-examples:
+examples. Note that the definition of `+` and `-` may cause other angles
+than other tools use.
 
 ##### Koch Curve
 ```
@@ -197,8 +210,8 @@ F -> F+F-F-F+F;
 ##### Sierpinski Triangle
 ```
 alphabet is F, G, S;
-axiom is F-G-G, 180 d;
-angle is 120 d;
+axiom is F-G-G;
+angle is -120 d;
 depth is 6;
 
 F -> F-G+F+G-F;
@@ -219,3 +232,20 @@ X (0.4) -> F+[[X]-X]F[-FX]-X;
 F -> FF;
 ```
 ![plant](plant.png)
+
+
+##### Penrose Tiling
+```
+alphabet is A, O, P, M, N, S;
+axiom is S;
+angle is 36 d;
+depth is 5;
+
+S -> [N]++[N]++[N]++[N]++[N];
+M -> OA++PA----NA[-OA----MA]++;
+N -> +OA--PA[---MA--NA]+;
+O -> -MA++NA[+++OA++PA]-;
+P -> --OA++++MA[+PA++++NA]--NA;
+A->;
+```
+![penrose](penrose.png)
