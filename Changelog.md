@@ -1,10 +1,15 @@
 ##### _Jack-in-a-Box_ Release
-* [0.2.3] Read-Only files are now checked
-  * When they're Read-Only, a warning is shown above the file contents
+* [0.2.3] New Features
+  * Added "Allow scrolling past end of file" preference to increase user
+  experience.
+  * Read-Only files are now checked
+    * When they're Read-Only, a warning is shown above the file contents
 * [0.2.3] Plugin Updates
   * Added (simple) Drawing and L-Systems Plugin
   * Plugins can now define comment toggle characters instead of the hardcoded
   `//`.
+  * GraphViz: comments now get highlighted even when not at the beginning of a
+  line.
 * [0.2.3] _Preferences_ now works more uniformly
   * The _Preferences_ hardcoded features have now been reduced
   * Reduced code complexity and duplicated code sections

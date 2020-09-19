@@ -12,6 +12,7 @@ Below, I've listed all features I'd like to see in future versions.
     - Extend dot/graphviz itself
         - _attribute checking?_
         - _xdot?_
+        - https://github.com/sverweij/state-machine-cat
     - Extend flowchart language
         - allow for function/procedure calls
         - Auto-Indentation
