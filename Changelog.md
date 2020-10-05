@@ -4,12 +4,18 @@
   experience.
   * Read-Only files are now checked
     * When they're Read-Only, a warning is shown above the file contents
-* [0.2.3] Plugin Updates
-  * Added (simple) Drawing and L-Systems Plugin
-  * Plugins can now define comment toggle characters instead of the hardcoded
-  `//`.
-  * GraphViz: comments now get highlighted even when not at the beginning of a
-  line.
+* [0.2.3] Updates
+  * Plugins:
+      * Added PlantUML Plugin
+      * Added (simple) Drawing and L-Systems Plugin
+      * Plugins can now define comment toggle characters instead of the hardcoded
+      `//`.
+      * GraphViz: comments now get highlighted even when not at the beginning of a
+      line.
+      * Made plugins detached from LARK-parsing: you can now define your own
+        syntax checker.
+  * Performance updates: moved heavy computations (drawing and parsing) to their
+    own threads.
 * [0.2.3] _Preferences_ now works more uniformly
   * The _Preferences_ hardcoded features have now been reduced
   * Reduced code complexity and duplicated code sections
@@ -43,6 +49,10 @@
   duplication...)
   * Fixed auto-indentation
   * Opening a file that's already open now opens the corresponding tab
+  * Autocompleter font size now corresponds to preferences
+  * When the editor can scroll past the document, opening a previous workspace
+  would place the active line at the top of the editor instead of the center.
+  That is now fixed.
 * [0.2.2] Better Autocompleter
 * [0.2.1] Added wizards
   * First use

@@ -183,8 +183,12 @@ use it anyways.
 * `grammar`: Optionally provide a [lark][lark] grammar file to use for syntax
 analysis of the file and building of an AST. The base path for this file is the
 plugin's root directory.
-* `parser`: The [lark][lark] parser to use (as a string), can be one of `early`,
-`lalr` or `cyk`. Defaults to `early`.
+* `parser`: The error parsing mechanism. In its most simple form, this field
+enables the [lark][lark] parser and can set either `early`, `lalr` or `cyk` as 
+a string. When custom syntax parsing is required, a callable may be set, which
+takes the file contents as a parameter and returns a list of `(line, msg)`,
+identifying the location of all errors. When a callable is used, the AST cannot
+be shown. Defaults to `early`.
 * `semantics`: A classname that can be used to do semantic analysis of a parse
 tree. This class must ideally inherit from `main.editor.Parser.CheckVisitor`. We
 refer to [this class' documentation][4], the bundled
