@@ -53,6 +53,7 @@
   * When the editor can scroll past the document, opening a previous workspace
   would place the active line at the top of the editor instead of the center.
   That is now fixed.
+  * Made plugin preferences once more available in the _Preferences_ window.
 * [0.2.2] Better Autocompleter
 * [0.2.1] Added wizards
   * First use

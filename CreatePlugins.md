@@ -205,6 +205,9 @@ identified with another dictionary containing the following keys.
         * `number`: For identifying numbers in your code.
         * `string`: For indicating strings in your DSL.
         * `html`: For indicating HTML-like strings.
+        * `note`: When your DSLs contain specific constructs for layout and/or
+        additional denotations, this color can be used. It is basically a comment
+        that's part of the language.
         * `comment`: For comments.
         * `hash`: For preprocessing macro's and/or hashes used in code. Can also
         be used as a special kind of comment.
